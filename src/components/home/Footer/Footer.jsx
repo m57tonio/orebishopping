@@ -80,7 +80,7 @@ const Footer = () => {
                     key={link.id}
                     href={link.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     title={link.label}
                     className={`w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 transition-all duration-300 ${link.hover}`}
                   >

@@ -1,5 +1,7 @@
 import React from "react";
-import Slider from "react-slick";
+import ReactSlick from "react-slick";
+
+const Slider = ReactSlick.__esModule ? ReactSlick.default : ReactSlick;
 import Heading from "../Products/Heading";
 import Product from "../Products/Product";
 import {

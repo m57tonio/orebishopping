@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import Slider from "react-slick";
+import ReactSlick from "react-slick";
+
+// Vite 8 uses Node CJS interop: default is module.exports, not exports.default.
+const Slider = ReactSlick.__esModule ? ReactSlick.default : ReactSlick;
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import {

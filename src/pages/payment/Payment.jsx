@@ -24,6 +24,9 @@ const Payment = () => {
 
   const handlePay = (e) => {
     e.preventDefault();
+    setCardNumber("");
+    setExpiry("");
+    setCvc("");
     const generatedId = "ORB-" + Math.floor(100000 + Math.random() * 900000);
     setOrderId(generatedId);
     setIsSuccess(true);
@@ -88,12 +91,13 @@ const Payment = () => {
             </div>
 
             {paymentMethod === "card" && (
-              <form onSubmit={handlePay} className="space-y-4">
+              <form onSubmit={handlePay} autoComplete="off" className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold uppercase text-secondary mb-1">Cardholder Name</label>
                   <input
                     type="text"
                     required
+                    autoComplete="off"
                     value={cardHolder}
                     onChange={(e) => setCardHolder(e.target.value)}
                     placeholder="John Doe"
@@ -107,9 +111,14 @@ const Payment = () => {
                     <input
                       type="text"
                       required
+                      inputMode="numeric"
+                      autoComplete="off"
+                      spellCheck={false}
                       maxLength={19}
                       value={cardNumber}
-                      onChange={(e) => setCardNumber(e.target.value)}
+                      onChange={(e) =>
+                        setCardNumber(e.target.value.replace(/[^\d\s]/g, "").slice(0, 19))
+                      }
                       placeholder="4532 •••• •••• 8892"
                       className="w-full h-11 border border-gray-200 rounded-lg px-4 text-sm text-primeColor outline-none focus:border-primeColor shadow-xs"
                     />
@@ -126,22 +135,27 @@ const Payment = () => {
                     <input
                       type="text"
                       required
+                      inputMode="numeric"
+                      autoComplete="off"
                       placeholder="MM/YY"
                       maxLength={5}
                       value={expiry}
-                      onChange={(e) => setExpiry(e.target.value)}
+                      onChange={(e) => setExpiry(e.target.value.replace(/[^\d/]/g, "").slice(0, 5))}
                       className="w-full h-11 border border-gray-200 rounded-lg px-4 text-sm text-primeColor outline-none focus:border-primeColor shadow-xs"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase text-secondary mb-1">CVC / CVV</label>
                     <input
-                      type="password"
+                      type="text"
                       required
+                      inputMode="numeric"
+                      autoComplete="off"
+                      spellCheck={false}
                       maxLength={4}
                       placeholder="•••"
                       value={cvc}
-                      onChange={(e) => setCvc(e.target.value)}
+                      onChange={(e) => setCvc(e.target.value.replace(/\D/g, "").slice(0, 4))}
                       className="w-full h-11 border border-gray-200 rounded-lg px-4 text-sm text-primeColor outline-none focus:border-primeColor shadow-xs"
                     />
                   </div>

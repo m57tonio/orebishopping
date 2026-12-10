@@ -50,6 +50,22 @@ describe("useOrebiStore Cart & Auth State", () => {
     expect(useOrebiStore.getState().products[0].quantity).toBe(2);
   });
 
+  it("does not persist passwords or card numbers", async () => {
+    useOrebiStore.getState().loginUser({
+      name: "A",
+      email: "a@b.co",
+      // @ts-expect-error extra fields must not reach storage
+      password: "hunter2",
+      cardNumber: "4242424242424242",
+    });
+
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    const raw = localStorage.getItem("orebi-storage") ?? "";
+    expect(raw).not.toContain("hunter2");
+    expect(raw).not.toContain("4242424242424242");
+    expect(useOrebiStore.getState().user?.email).toBe("a@b.co");
+  });
+
   it("should delete item and reset cart", () => {
     const product = {
       _id: "test-1",

@@ -1,14 +1,22 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import vercel from "./vercel.json" with { type: "json" };
 
-// https://vite.dev/config/
+const securityHeaders = Object.fromEntries(
+  vercel.headers[0].headers.map((header) => [header.key, header.value]),
+);
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 3000,
     open: true,
+  },
+  preview: {
+    port: 4173,
+    headers: securityHeaders,
   },
   build: {
     outDir: "build",

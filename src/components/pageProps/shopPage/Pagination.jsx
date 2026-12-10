@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from "react";
-import ReactPaginate from "react-paginate";
+import ReactPaginateMod from "react-paginate";
+
+const ReactPaginate = ReactPaginateMod.__esModule
+  ? ReactPaginateMod.default
+  : ReactPaginateMod;
 import Product from "../../home/Products/Product";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaShoppingCart, FaStar } from "react-icons/fa";

@@ -164,6 +164,7 @@ const SignUp = () => {
                   <label className="block text-xs font-bold uppercase text-secondary mb-1">Email Address</label>
                   <input
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setErrEmail(""); }}
                     placeholder="john@example.com"
@@ -191,6 +192,7 @@ const SignUp = () => {
                   <div className="relative">
                     <input
                       type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
                       value={password}
                       onChange={(e) => { setPassword(e.target.value); setErrPassword(""); }}
                       placeholder="Min. 6 characters"

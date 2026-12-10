@@ -38,6 +38,12 @@ interface OrebiState {
   resetCart: () => void;
 }
 
+function persistedUser(user: UserProfile | null): UserProfile | null {
+  if (!user) return null;
+  const { name, email, clientName, phone, city, address, zip, avatar } = user;
+  return { name, email, clientName, phone, city, address, zip, avatar };
+}
+
 export const useOrebiStore = create<OrebiState>()(
   persist(
     (set) => ({
@@ -96,6 +102,10 @@ export const useOrebiStore = create<OrebiState>()(
     {
       name: "orebi-storage",
       storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        user: persistedUser(state.user),
+        products: state.products,
+      }),
     }
   )
 );

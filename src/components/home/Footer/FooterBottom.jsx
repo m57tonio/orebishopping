@@ -15,7 +15,7 @@ const FooterBottom = () => {
           <a
             href="https://github.com/noorjsdivs"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="text-white hover:underline font-semibold font-titleFont ml-1"
           >
             ReactJSBD & Noor Mohammad

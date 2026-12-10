@@ -141,6 +141,7 @@ const SignIn = () => {
                   </label>
                   <input
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={handleEmail}
                     placeholder="john@example.com"
@@ -159,6 +160,7 @@ const SignIn = () => {
                   <div className="relative">
                     <input
                       type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
                       value={password}
                       onChange={handlePassword}
                       placeholder="••••••••"
